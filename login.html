@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Monthly membership | BI Migration Helper</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in | BI Migration Helper</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#090a0c;color:#fafaff;font:16px/1.5 "Segoe UI",sans-serif}nav,main{width:min(92%,1200px);margin:auto}nav,header,#filters{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{padding:24px 0;border-bottom:1px solid #292930}a{color:inherit;text-decoration:none}strong{background:linear-gradient(135deg,#377dfb,#9050fa);padding:10px;border-radius:10px;margin-right:10px;font-size:13px}header{padding:42px 0 26px}h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.05em;margin:0}span{color:#7498ff}button,input,select{font:inherit;border-radius:9px;background:#17181f;border:1px solid #32333d;color:#eee;padding:10px 15px;cursor:pointer}button:hover,button[aria-pressed=true],form button{background:#366de4;border-color:#538bff}#filters{justify-content:start;margin-bottom:26px;gap:8px;font-size:14px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:24px;padding-bottom:60px}article{background:#14151b;border:1px solid #292b37;border-radius:16px;overflow:hidden;max-width:760px}video{display:block;width:100%;aspect-ratio:16/9;background:black}h2{font-size:18px;margin:0;padding:18px;overflow-wrap:anywhere}form{padding:20px;background:#12141c;margin-bottom:22px;border-radius:14px}input,select{max-width:100%;margin:4px}p{color:#bbc1d2}small{color:#a2bfff;letter-spacing:2px} 
 </style>
@@ -7,4 +7,33 @@
 <style>main{max-width:450px;margin:7vh auto;padding:28px;background:#14151d;border:1px solid #323442;border-radius:20px}main h1{font-size:36px;margin:10px 0}main form{display:grid;gap:12px;padding:0;background:none;border:none}input,button{width:100%;padding:14px}label{display:grid;gap:6px}p{color:#bdc2d5}main button{background:linear-gradient(110deg,#367fff,#8058ef);color:white}main a{color:#99baff}</style>
 
 <style>main{margin:4vh auto}main [hidden]{display:none}main input{min-width:0;width:100%;border:1px solid #383a4a;background:#101017;color:white;border-radius:9px}main form{margin:22px 0}main a{font-size:15px;text-decoration:none}main a:hover{text-decoration:underline}.links{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}main small{letter-spacing:2px}main p{font-size:15px}#message{color:#a5dcff;overflow-wrap:anywhere}</style>
-<main><small>MONTHLY MEMBERSHIP</small><h1>Report converter</h1><p>Tableau, QlikView and Crystal Reports to Power BI</p><div style="border-block:1px solid #383a4a;padding:18px 0;margin:20px 0"><b style="font-size:30px">₹999</b> / month</div><p>Sign-in and payments are not open yet. You can watch all six migration demos for free.</p><button disabled style="opacity:.6;cursor:not-allowed">Payments unavailable</button><p><a href="videos.html">Watch free demos →</a></p><a href="index.html#studio">← Back to converter</a></main></html>
+<style>
+[hidden]{display:none!important}main{width:min(92%,460px);margin:clamp(42px,10vh,110px) auto;background:#14151d;border:1px solid #303342;padding:clamp(22px,5vw,34px);border-radius:20px}h1{font-size:36px;margin-top:10px}form{background:none;margin:24px 0;padding:0}button,input{display:block;width:100%;padding:13px;margin:8px 0 18px}input{cursor:text}button{font-weight:600;background:linear-gradient(110deg,#347efa,#8057ed)}button:disabled{opacity:.55;cursor:default}main a{color:#9abaff}#back{background:transparent}input:focus{outline:2px solid #799eff}
+</style>
+<main><small>REPORT CONVERTER</small>
+<div id="entry"><h1>Sign in</h1><p>Enter your email to continue to the report converter.</p>
+<form id="check" method="post"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@company.com" required maxlength="254"><button>Continue →</button></form></div>
+<div aria-live="polite"><div hidden id="plan"><h1>Monthly membership</h1><p><b style="font-size:30px;color:white">₹999</b> / month</p><p>New subscriptions are currently closed. You can still watch the free demos.</p><button disabled>Payments unavailable</button></div>
+<div hidden id="offline"><h1>Sign-in unavailable</h1><p>The converter’s secure sign-in service is not connected to this website yet. Please try again later.</p></div></div>
+<button hidden id="back">Use another email</button><a href="videos.html">Watch free demos →</a></main>
+<script>
+const el=id=>document.getElementById(id);
+function show(id){
+ for(const key of ['entry','plan','offline']) el(key).hidden=key!==id;
+ el('back').hidden=id==='entry';
+}
+el('check').onsubmit=async event=>{
+ event.preventDefault();
+ const value=el('email').value.trim().toLowerCase();
+ if(!value)return;
+ let next='offline';
+ try{
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value));
+ const key=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+ if(key!=='923b60c7f3174c7cd007740d06648a7d6c8cfb97e724446956c66c37b932fc8d')next='plan';
+ }catch{}
+ show(next);
+};
+el('back').onclick=()=>{show('entry');el('email').select()};
+window.onpageshow=()=>{show('entry');el('check').reset()};
+</script></html>
